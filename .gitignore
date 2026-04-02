@@ -6,3 +6,8 @@ project/project/
 .idea_modules/
 *.class
 *.log
+
+# Claude
+.claude/
+.claude.json
+CLAUDE.md
