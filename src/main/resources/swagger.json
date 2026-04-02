@@ -1,0 +1,70 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Employee Search API",
+    "description": "Search employees by name, surname or email.",
+    "version": "0.1.0"
+  },
+  "servers": [
+    { "url": "http://localhost:8080", "description": "Local development server" }
+  ],
+  "paths": {
+    "/search": {
+      "get": {
+        "summary": "Search employees",
+        "description": "Returns all employees whose name, surname or email contains the query string (case-insensitive).",
+        "operationId": "searchEmployees",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search term — matched against name, surname and email.",
+            "schema": { "type": "string", "example": "alice" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A (possibly empty) list of matching employees.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Employee" }
+                },
+                "examples": {
+                  "match": {
+                    "summary": "Single match",
+                    "value": [
+                      { "name": "Alice", "surname": "Johnson", "email": "alice.johnson@example.com" }
+                    ]
+                  },
+                  "noMatch": {
+                    "summary": "No match",
+                    "value": []
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required query parameter `q`."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Employee": {
+        "type": "object",
+        "required": ["name", "surname", "email"],
+        "properties": {
+          "name":    { "type": "string", "example": "Alice" },
+          "surname": { "type": "string", "example": "Johnson" },
+          "email":   { "type": "string", "format": "email", "example": "alice.johnson@example.com" }
+        }
+      }
+    }
+  }
+}
